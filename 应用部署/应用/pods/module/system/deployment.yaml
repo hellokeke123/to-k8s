@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: module-system-deployment
+  labels:
+    app: module-system
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: module-system
+  template:
+    metadata:
+      labels:
+        app: module-system
+    spec:
+      containers:
+        - name: module-system
+          image: qfxsslrwqg/ruoyi-micro:build-system-20251218_001121
+          env:
+            # Nacos配置
+            - name: SPRING_CLOUD_NACOS_DISCOVERY_SERVER-ADDR
+              value: "nacos-cs.default.svc.cluster.local:8848"
+            - name: SPRING_CLOUD_NACOS_CONFIG_SERVER-ADDR
+              value: "nacos-cs.default.svc.cluster.local:8848"
+            - name: SENTINEL_DATASOURCE_DS1_NACOS_SERVER-ADDR
+              value: "nacos-cs.default.svc.cluster.local:8848"

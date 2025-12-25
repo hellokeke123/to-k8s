@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  mysql1:
+    image: mysql:8.2.0
+    container_name: mysql1
+    restart: unless-stopped
+    network_mode: "host"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PORT: 33061
+      MYSQL_DATABASE: myapp_db
+      TZ: Asia/Shanghai
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - ./mysql1/mysql_data:/var/lib/mysql
+      - ./mysql1/log:/var/log/mysql
+      - ./mysql1/conf/my.cnf:/etc/mysql/conf.d/my.cnf  # 自定义配置文件
+      - ./mysql1/init:/docker-entrypoint-initdb.d   # 挂载初始化脚本目录
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -P $$MYSQL_PORT -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  mysql2:
+    image: mysql:8.2.0
+    container_name: mysql2
+    restart: unless-stopped
+    network_mode: "host"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PORT: 33062
+      MYSQL_DATABASE: myapp_db
+      TZ: Asia/Shanghai
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - ./mysql2/mysql_data:/var/lib/mysql
+      - ./mysql2/log:/var/log/mysql
+      - ./mysql2/conf/my.cnf:/etc/mysql/conf.d/my.cnf  # 自定义配置文件
+      - ./mysql2/init:/docker-entrypoint-initdb.d   # 挂载初始化脚本目录
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -P $$MYSQL_PORT -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  mysql3:
+    image: mysql:8.2.0
+    container_name: mysql3
+    restart: unless-stopped
+    network_mode: "host"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PORT: 33063
+      MYSQL_DATABASE: myapp_db
+      TZ: Asia/Shanghai
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - ./mysql3/mysql_data:/var/lib/mysql
+      - ./mysql3/log:/var/log/mysql
+      - ./mysql3/conf/my.cnf:/etc/mysql/conf.d/my.cnf  # 自定义配置文件
+      - ./mysql3/init:/docker-entrypoint-initdb.d   # 挂载初始化脚本目录
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -P $$MYSQL_PORT -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

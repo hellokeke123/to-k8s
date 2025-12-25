@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-deployment
+  labels:
+    app: auth
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: auth
+  template:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      containers:
+        - name: auth
+          image: qfxsslrwqg/ruoyi-micro:build-auth-20251218_000416
+          env:
+            # Nacos配置
+            - name: SPRING_CLOUD_NACOS_DISCOVERY_SERVER-ADDR
+              value: "nacos-cs.default.svc.cluster.local:8848"
+            - name: SPRING_CLOUD_NACOS_CONFIG_SERVER-ADDR
+              value: "nacos-cs.default.svc.cluster.local:8848"
+            - name: SENTINEL_DATASOURCE_DS1_NACOS_SERVER-ADDR
+              value: "nacos-cs.default.svc.cluster.local:8848"

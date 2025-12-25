@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine  # 使用轻量级 Alpine 版本
+    container_name: my-nginx
+    restart: unless-stopped  # 自动重启，除非手动停止
+    ports:
+      - "80:80"      # HTTP
+      - "443:443"    # HTTPS (如果配置了SSL)
+    volumes:
+      # 挂载本地配置文件
+      - ./conf/nginx.conf:/etc/nginx/nginx.conf:ro
+      # 挂载网站目录（如果需要在本地管理静态文件）
+      - ./html:/usr/share/nginx/html:ro
+      # 挂载SSL证书目录（可选）
+      - ./ssl:/etc/nginx/ssl:ro
+    networks:
+      - nginx-network
+
+# 自定义网络（可选）
+networks:
+  nginx-network:
+    driver: bridge
